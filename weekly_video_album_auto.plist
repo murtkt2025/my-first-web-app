@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+  自動実行用のLaunchAgent設定ファイル
+
+  毎週日曜日の夜9時に自動実行されます。
+
+  インストール方法:
+    1. このファイルを ~/Library/LaunchAgents/ にコピー
+       cp weekly_video_album_auto.plist ~/Library/LaunchAgents/com.user.weeklyvideoalbum.plist
+
+    2. スクリプトのパスを下記の ProgramArguments で正しく設定
+
+    3. 読み込み
+       launchctl load ~/Library/LaunchAgents/com.user.weeklyvideoalbum.plist
+
+  アンインストール方法:
+    launchctl unload ~/Library/LaunchAgents/com.user.weeklyvideoalbum.plist
+    rm ~/Library/LaunchAgents/com.user.weeklyvideoalbum.plist
+-->
+<dict>
+    <key>Label</key>
+    <string>com.user.weeklyvideoalbum</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>/Users/YOUR_USERNAME/my-first-web-app/weekly_video_album.py</string>
+    </array>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Weekday</key>
+        <integer>0</integer>
+        <key>Hour</key>
+        <integer>21</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/weekly_video_album.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/weekly_video_album_error.log</string>
+</dict>
+</plist>
